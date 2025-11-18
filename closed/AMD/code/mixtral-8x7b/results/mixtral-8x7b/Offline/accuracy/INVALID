@@ -1,0 +1,6 @@
+The model path is NOT matching with the default settings 
+  default: /model/mixtral-8x7b/fp8_quantized 
+  current: /home/xuebwang/models/amd/Mixtral-8x7B-Instruct-v0.1-WMXFP4FP8-AMXFP4FP8-AMP-KVFP8
+The dataset path is NOT matching with the default settings 
+  default: /data/mixtral-8x7b/mlperf_mixtral8x7b_dataset_15k.pkl 
+  current: /home/xuebwang/dataset/mlperf/mlperf_mixtral8x7b_dataset_15k.pkl

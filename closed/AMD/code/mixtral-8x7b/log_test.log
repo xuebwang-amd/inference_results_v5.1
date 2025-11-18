@@ -1,0 +1,225 @@
+----------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------
+vllm:
+0.10.2rc3.dev339+g46c114b92.d20251017
+['/home/xuebwang/github/forked_vllm/vllm/vllm']
+INFO 11-18 07:43:08 [__init__.py:216] Automatically detected platform rocm.
+----------------------------------------------------------------------------------------------------
+2025-11-18 07:43:11 INFO     Note: detected 256 virtual cores but NumExpr set to maximum of 64, check "NUMEXPR_MAX_THREADS" environment variable.
+2025-11-18 07:43:11 INFO     Note: NumExpr detected 256 cores but "NUMEXPR_MAX_THREADS" not set, so enforcing safe limit of 16.
+2025-11-18 07:43:11 INFO     NumExpr defaulting to 16 threads.
+INFO 11-18 07:43:12 [__init__.py:216] Automatically detected platform rocm.
+2025-11-18 07:43:13 INFO     mp.get_context:<multiprocessing.context.SpawnContext object at 0x7f2e51574c70>
+backend is not set, fallback to vllm
+2025-11-18 07:43:13 WARNING  Accuracy run will generate the accuracy logs, but the evaluation of the log is not completed yet
+Resource validation error:
+The model path is NOT matching with the default settings 
+  default: /model/mixtral-8x7b/fp8_quantized 
+  current: /home/xuebwang/models/amd/Mixtral-8x7B-Instruct-v0.1-WMXFP4FP8-AMXFP4FP8-AMP-KVFP8
+
+The dataset path is NOT matching with the default settings 
+  default: /data/mixtral-8x7b/mlperf_mixtral8x7b_dataset_15k.pkl 
+  current: /home/xuebwang/dataset/mlperf/mlperf_mixtral8x7b_dataset_15k.pkl
+
+env_config={'HARNESS_DISABLE_VLLM_LOGS': 1, 'HARNESS_GC_LIMIT': 100000, 'HIP_FORCE_DEV_KERNARG': 1, 'VLLM_LOGGING_LEVEL': 'ERROR', 'VLLM_USE_V1': 1}
+2025-11-18 07:43:13 INFO     Setting HARNESS_DISABLE_VLLM_LOGS to 1
+2025-11-18 07:43:13 INFO     Setting HARNESS_GC_LIMIT to 100000
+2025-11-18 07:43:13 INFO     Setting HIP_FORCE_DEV_KERNARG to 1
+2025-11-18 07:43:13 INFO     Setting VLLM_LOGGING_LEVEL to ERROR
+2025-11-18 07:43:13 INFO     Setting VLLM_USE_V1 to 1
+2025-11-18 07:43:13 INFO     Init Offline SUT
+2025-11-18 07:43:13 INFO     Init SUT
+2025-11-18 07:43:13 INFO     Loading dataset...
+2025-11-18 07:43:13 INFO     Finished loading dataset.
+2025-11-18 07:43:13 INFO     Instantiating SUT
+2025-11-18 07:43:13 INFO     SUT start
+2025-11-18 07:43:13 INFO     llm_config={'model': '/home/xuebwang/models/amd/Mixtral-8x7B-Instruct-v0.1-WMXFP4FP8-AMXFP4FP8-AMP-KVFP8', 'dtype': 'float16', 'kv_cache_dtype': 'fp8', 'quantization': 'quark', 'pipeline_parallel_size': 1, 'tensor_parallel_size': 4, 'gpu_memory_utilization': 0.9, 'max_model_len': 16384, 'swap_space': 0, 'block_size': 32, 'num_scheduler_steps': 1, 'enforce_eager': True, 'max_seq_len_to_capture': 3072, 'max_num_batched_tokens': 51200, 'max_num_seqs': 4736, 'disable_custom_all_reduce': True, 'disable_log_stats': True, 'enable_chunked_prefill': True, 'enable_prefix_caching': False}
+2025-11-18 07:43:15 INFO     Note: detected 256 virtual cores but NumExpr set to maximum of 64, check "NUMEXPR_MAX_THREADS" environment variable.
+2025-11-18 07:43:15 INFO     Note: NumExpr detected 256 cores but "NUMEXPR_MAX_THREADS" not set, so enforcing safe limit of 16.
+2025-11-18 07:43:15 INFO     NumExpr defaulting to 16 threads.
+2025-11-18 07:43:17 INFO     GPU: 0
+2025-11-18 07:43:17 INFO     Nearest nodes = [0]
+2025-11-18 07:43:17 INFO     GPU: 1
+2025-11-18 07:43:17 INFO     Nearest nodes = [0]
+2025-11-18 07:43:18 INFO     GPU: 2
+2025-11-18 07:43:18 INFO     Nearest nodes = [0]
+2025-11-18 07:43:18 INFO     GPU: 3
+2025-11-18 07:43:18 INFO     Nearest nodes = [0]
+2025-11-18 07:43:26 INFO     Note: detected 256 virtual cores but NumExpr set to maximum of 64, check "NUMEXPR_MAX_THREADS" environment variable.
+2025-11-18 07:43:26 INFO     Note: NumExpr detected 256 cores but "NUMEXPR_MAX_THREADS" not set, so enforcing safe limit of 16.
+2025-11-18 07:43:26 INFO     NumExpr defaulting to 16 threads.
+[W1118 07:43:37.167395288 ProcessGroupNCCL.cpp:991] Warning: TORCH_NCCL_AVOID_RECORD_STREAMS is the default now, this environment variable is thus deprecated. (function operator())
+[W1118 07:43:41.121609095 ProcessGroupNCCL.cpp:991] Warning: TORCH_NCCL_AVOID_RECORD_STREAMS is the default now, this environment variable is thus deprecated. (function operator())
+[W1118 07:43:44.632512539 ProcessGroupNCCL.cpp:991] Warning: TORCH_NCCL_AVOID_RECORD_STREAMS is the default now, this environment variable is thus deprecated. (function operator())
+[W1118 07:43:44.632681348 ProcessGroupNCCL.cpp:991] Warning: TORCH_NCCL_AVOID_RECORD_STREAMS is the default now, this environment variable is thus deprecated. (function operator())
+[Gloo] Rank 3 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[Gloo] Rank 0 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[Gloo] Rank 2 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[Gloo] Rank 1 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[Gloo] Rank 0 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[Gloo] Rank 2 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[Gloo] Rank 3 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[Gloo] Rank 1 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[Gloo] Rank 1 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[Gloo] Rank 2 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[Gloo] Rank 3 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[1;36m(Worker_TP0 pid=33247)[0;0m Loading safetensors checkpoint shards:   0% Completed | 0/8 [00:00<?, ?it/s]
+[1;36m(Worker_TP0 pid=33247)[0;0m Loading safetensors checkpoint shards:  12% Completed | 1/8 [00:00<00:02,  2.35it/s]
+[1;36m(Worker_TP0 pid=33247)[0;0m Loading safetensors checkpoint shards:  25% Completed | 2/8 [00:00<00:02,  2.09it/s]
+[1;36m(Worker_TP0 pid=33247)[0;0m Loading safetensors checkpoint shards:  38% Completed | 3/8 [00:01<00:02,  1.98it/s]
+[1;36m(Worker_TP0 pid=33247)[0;0m Loading safetensors checkpoint shards:  50% Completed | 4/8 [00:01<00:01,  2.03it/s]
+[1;36m(Worker_TP0 pid=33247)[0;0m Loading safetensors checkpoint shards:  62% Completed | 5/8 [00:02<00:01,  2.16it/s]
+[1;36m(Worker_TP0 pid=33247)[0;0m Loading safetensors checkpoint shards:  75% Completed | 6/8 [00:02<00:00,  2.32it/s]
+[1;36m(Worker_TP0 pid=33247)[0;0m Loading safetensors checkpoint shards:  88% Completed | 7/8 [00:03<00:00,  2.48it/s]
+[1;36m(Worker_TP0 pid=33247)[0;0m Loading safetensors checkpoint shards: 100% Completed | 8/8 [00:03<00:00,  2.42it/s]
+[1;36m(Worker_TP0 pid=33247)[0;0m Loading safetensors checkpoint shards: 100% Completed | 8/8 [00:03<00:00,  2.28it/s]
+[1;36m(Worker_TP0 pid=33247)[0;0m 
+[1;36m(Worker_TP0 pid=33247)[0;0m [32m
+[1;36m(Worker_TP0 pid=33247)[0;0m [QUARK-INFO]: C++ kernel compilation check start.[0m
+[1;36m(Worker_TP0 pid=33247)[0;0m [32m
+[1;36m(Worker_TP0 pid=33247)[0;0m [QUARK-INFO]: C++ kernel build directory /root/.cache/torch_extensions/py310_cpu/kernel_ext[0m
+[1;36m(Worker_TP0 pid=33247)[0;0m [32m
+[1;36m(Worker_TP0 pid=33247)[0;0m [QUARK-INFO]: C++ kernel loading. First-time compilation may take a few minutes...[0m
+[1;36m(Worker_TP0 pid=33247)[0;0m [92mSuccessfully preprocessed all matching files.[0m
+[1;36m(Worker_TP3 pid=33295)[0;0m [32m
+[1;36m(Worker_TP3 pid=33295)[0;0m [QUARK-INFO]: C++ kernel compilation check start.[0m
+[1;36m(Worker_TP3 pid=33295)[0;0m [32m
+[1;36m(Worker_TP3 pid=33295)[0;0m [QUARK-INFO]: C++ kernel build directory /root/.cache/torch_extensions/py310_cpu/kernel_ext[0m
+[1;36m(Worker_TP3 pid=33295)[0;0m [32m
+[1;36m(Worker_TP3 pid=33295)[0;0m [QUARK-INFO]: C++ kernel loading. First-time compilation may take a few minutes...[0m
+[1;36m(Worker_TP1 pid=33257)[0;0m [32m
+[1;36m(Worker_TP1 pid=33257)[0;0m [QUARK-INFO]: C++ kernel compilation check start.[0m
+[1;36m(Worker_TP1 pid=33257)[0;0m [32m
+[1;36m(Worker_TP1 pid=33257)[0;0m [QUARK-INFO]: C++ kernel build directory /root/.cache/torch_extensions/py310_cpu/kernel_ext[0m
+[1;36m(Worker_TP1 pid=33257)[0;0m [32m
+[1;36m(Worker_TP1 pid=33257)[0;0m [QUARK-INFO]: C++ kernel loading. First-time compilation may take a few minutes...[0m
+[1;36m(Worker_TP2 pid=33274)[0;0m [32m
+[1;36m(Worker_TP2 pid=33274)[0;0m [QUARK-INFO]: C++ kernel compilation check start.[0m
+[1;36m(Worker_TP2 pid=33274)[0;0m [32m
+[1;36m(Worker_TP2 pid=33274)[0;0m [QUARK-INFO]: C++ kernel build directory /root/.cache/torch_extensions/py310_cpu/kernel_ext[0m
+[1;36m(Worker_TP2 pid=33274)[0;0m [32m
+[1;36m(Worker_TP2 pid=33274)[0;0m [QUARK-INFO]: C++ kernel loading. First-time compilation may take a few minutes...[0m
+[1;36m(Worker_TP0 pid=33247)[0;0m [32m
+[1;36m(Worker_TP0 pid=33247)[0;0m [QUARK-INFO]: C++ kernel compilation is already complete. Ending the C++ kernel compilation check. Total time: 0.2092 seconds[0m
+[1;36m(Worker_TP2 pid=33274)[0;0m [32m
+[1;36m(Worker_TP2 pid=33274)[0;0m [QUARK-INFO]: C++ kernel compilation is already complete. Ending the C++ kernel compilation check. Total time: 0.1023 seconds[0m
+[1;36m(Worker_TP3 pid=33295)[0;0m [32m
+[1;36m(Worker_TP3 pid=33295)[0;0m [QUARK-INFO]: C++ kernel compilation is already complete. Ending the C++ kernel compilation check. Total time: 0.2023 seconds[0m
+[1;36m(Worker_TP1 pid=33257)[0;0m [32m
+[1;36m(Worker_TP1 pid=33257)[0;0m [QUARK-INFO]: C++ kernel compilation is already complete. Ending the C++ kernel compilation check. Total time: 0.2024 seconds[0m
+2025-11-18 07:43:59 INFO     LLM is loaded
+2025-11-18 07:43:59 INFO     Running warmup
+2025-11-18 07:43:59 INFO     Waiting for server[0] warmup to complete...
+2025-11-18 07:44:37 INFO     VLLM finished
+2025-11-18 07:44:37 INFO     output tokens collected
+2025-11-18 07:44:37 INFO     Processed output | start, end = 0, None
+2025-11-18 07:44:37 INFO     Running warmup finished
+2025-11-18 07:44:37 INFO     Time spent from start to inference start: 83.69084692001343
+2025-11-18 07:44:37 INFO     Issue queries  |  number of queries = 15000
+2025-11-18 07:44:37 INFO     Converted queries to prompt tokens  |  number of queries = 15000
+2025-11-18 07:44:37 INFO     Put prompt tokens in pipe #0
+benchmark_name: mixtral-8x7b
+scenario: offline
+test_mode: accuracy
+backend: vllm
+engine_version: MISSING
+env_config:
+  HARNESS_DISABLE_VLLM_LOGS: 1
+  HARNESS_GC_LIMIT: 100000
+  HIP_FORCE_DEV_KERNARG: 1
+  VLLM_LOGGING_LEVEL: ERROR
+  VLLM_USE_V1: 1
+harness_config:
+  target_qps: -1
+  total_sample_count: 15000
+  duration_sec: -1
+  enable_log_trace: false
+  enable_warmup: true
+  schedule_algo: shortest_queue
+  enable_batcher: false
+  batcher_threshold: 0.1
+  gpu_batch_size: 128
+  dataset_path: /home/xuebwang/dataset/mlperf/mlperf_mixtral8x7b_dataset_15k.pkl
+  mlperf_conf_path: mlperf.conf
+  user_conf_path: /home/xuebwang/github/mlcommons/inference_results_v5.1/closed/AMD/code/mixtral-8x7b/user_mi355x.conf
+  output_log_dir: ./results/mixtral-8x7b/Offline/accuracy
+  load_balance_token_weight: 0.02
+  load_balance_window_size: 10
+  resource_checker_abort_on_failure: false
+  tensor_parallelism: 4
+  pipeline_parallelism: 1
+  max_num_batched_tokens: 51200
+  debug_dump_model_output: false
+  debug_record_sample_latencies: false
+  debug_latency_output_path: samples_latency_data.txt
+  debug_model_output_path: model_output.txt
+  sorting:
+    strategy: ignore
+  device_count: 4
+config_path: ./harness_llm/models/mixtral-8x7b
+config_name: offline_mi325x
+llm_config:
+  model: /home/xuebwang/models/amd/Mixtral-8x7B-Instruct-v0.1-WMXFP4FP8-AMXFP4FP8-AMP-KVFP8
+  dtype: float16
+  kv_cache_dtype: fp8
+  quantization: quark
+  pipeline_parallel_size: 1
+  tensor_parallel_size: 4
+  gpu_memory_utilization: 0.9
+  max_model_len: 16384
+  swap_space: 0
+  block_size: 32
+  num_scheduler_steps: 1
+  enforce_eager: true
+  max_seq_len_to_capture: 3072
+  max_num_batched_tokens: 51200
+  max_num_seqs: 4736
+  disable_custom_all_reduce: true
+  disable_log_stats: true
+  enable_chunked_prefill: true
+  enable_prefix_caching: false
+sampling_params:
+  'n': 1
+  presence_penalty: 0.0
+  frequency_penalty: 0
+  repetition_penalty: 1
+  temperature: 0
+  top_p: 1
+  top_k: 1
+  min_p: 0
+  max_tokens: 1024
+  min_tokens: 2
+  ignore_eos: false
+  detokenize: false
+
+processing prompt tokens 0:   0%|          | 0/1 [00:00<?, ?it/s]processing prompt tokens 0: 100%|██████████| 1/1 [00:00<00:00, 19065.02it/s]
+2025-11-18 07:49:39 INFO     VLLM finished
+2025-11-18 07:49:39 INFO     output tokens collected
+2025-11-18 07:49:39 INFO     Processed output | start, end = 0, 15000
+2025-11-18 07:49:39 INFO     LLM is stopping
+2025-11-18 07:49:39 INFO     vLLM engine thread finished for device_ids=(0, 1, 2, 3)
+2025-11-18 07:49:39 INFO     Got item  |  start, end = 0, 15000  |  n outputs = 15000
+2025-11-18 07:49:39 INFO     Signaling LoadGen output
+2025-11-18 07:49:39 INFO     Query chunk done. Remaining GPUs: 1
+
+2 warnings encountered. See detailed log.
+
+No errors encountered during test.
+2025-11-18 07:49:39 INFO     Completed benchmark run
+2025-11-18 07:49:39 INFO     Total time spent with run: 385.67774295806885
+2025-11-18 07:49:39 INFO     Run Completed!
+2025-11-18 07:49:39 INFO     Destroying SUT...
+2025-11-18 07:49:39 INFO     Destroying QSL...

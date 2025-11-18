@@ -1,0 +1,892 @@
+	.amdgcn_target "amdgcn-amd-amdhsa--gfx950"
+	.amdhsa_code_object_version 5
+	.text
+	.globl	reduce_segments                 ; -- Begin function reduce_segments
+	.p2align	8
+	.type	reduce_segments,@function
+reduce_segments:                        ; @reduce_segments
+.Lfunc_begin0:
+	.cfi_sections .debug_frame
+	.cfi_startproc
+; %bb.17:
+	.file	1 "/home/xuebwang/github/forked_vllm/vllm/vllm/attention/ops" "triton_unified_attention.py"
+	.loc	1 563 0 prologue_end            ; triton_unified_attention.py:563:0
+	s_load_dwordx2 s[2:3], s[0:1], 0x0
+	s_load_dwordx8 s[4:11], s[0:1], 0x8
+	s_load_dwordx4 s[12:15], s[0:1], 0x28
+	s_waitcnt lgkmcnt(0)
+	s_branch .LBB0_0
+	.loc	1 0 0 is_stmt 0                 ; :0:0
+.Ltmp0:
+	.p2align	8
+; %bb.18:
+.LBB0_0:
+	s_load_dwordx2 s[18:19], s[0:1], 0x48
+	s_mov_b32 s12, s17
+.Ltmp1:
+	.loc	1 601 29 is_stmt 1              ; triton_unified_attention.py:601:29
+	v_lshrrev_b32_e32 v2, 5, v0
+	v_and_b32_e32 v3, 15, v0
+	v_or_b32_e32 v4, 8, v2
+	s_waitcnt lgkmcnt(0)
+	s_load_dword s13, s[18:19], 0x0
+	.loc	1 611 23                        ; triton_unified_attention.py:611:23
+	v_bfrev_b32_e32 v5, 1
+	s_mov_b32 s23, 0x27000
+	s_mov_b32 s22, 0x7ffffffe
+	v_lshlrev_b32_e32 v6, 2, v4
+	s_waitcnt lgkmcnt(0)
+	s_cmp_le_i32 s13, s16
+	s_cselect_b64 s[18:19], -1, 0
+	.loc	1 593 37                        ; triton_unified_attention.py:593:37
+	v_cndmask_b32_e64 v1, 0, 1, s[18:19]
+	.loc	1 611 23                        ; triton_unified_attention.py:611:23
+	v_lshlrev_b32_e32 v7, 2, v3
+	.loc	1 593 37                        ; triton_unified_attention.py:593:37
+	v_readfirstlane_b32 s13, v1
+	s_lshl_b32 s13, s13, 2
+	s_add_u32 s10, s10, s13
+	s_addc_u32 s11, s11, 0
+	s_add_u32 s10, s10, -4
+	s_addc_u32 s11, s11, -1
+	.loc	1 593 22 is_stmt 0              ; triton_unified_attention.py:593:22
+	s_load_dword s10, s[10:11], 0x0
+	.loc	1 620 39 is_stmt 1              ; triton_unified_attention.py:620:39
+	v_mov_b32_e32 v17, 0x42800000
+	v_not_b32_e32 v18, 63
+	.loc	1 601 29                        ; triton_unified_attention.py:601:29
+	v_lshrrev_b32_e32 v19, 6, v0
+.Ltmp2:
+	.loc	1 22 20                         ; triton_unified_attention.py:22:20 @[ triton_unified_attention.py:597:42 ]
+	s_waitcnt lgkmcnt(0)
+	s_add_i32 s11, s10, 0x1ff
+	.loc	1 22 26 is_stmt 0               ; triton_unified_attention.py:22:26 @[ triton_unified_attention.py:597:42 ]
+	s_ashr_i32 s13, s11, 31
+	s_lshr_b32 s13, s13, 23
+	s_add_i32 s11, s11, s13
+	s_ashr_i32 s11, s11, 9
+.Ltmp3:
+	.loc	1 600 61 is_stmt 1              ; triton_unified_attention.py:600:61
+	s_lshl_b32 s13, s11, 5
+.Ltmp4:
+	.loc	1 22 26                         ; triton_unified_attention.py:22:26 @[ triton_unified_attention.py:600:40 ]
+	s_abs_i32 s17, s13
+	v_cvt_f32_u32_e32 v1, s17
+	.loc	1 22 16 is_stmt 0               ; triton_unified_attention.py:22:16 @[ triton_unified_attention.py:600:40 ]
+	s_add_i32 s10, s10, s13
+	.loc	1 22 26                         ; triton_unified_attention.py:22:26 @[ triton_unified_attention.py:600:40 ]
+	s_sub_i32 s13, 0, s17
+	.loc	1 22 20                         ; triton_unified_attention.py:22:20 @[ triton_unified_attention.py:600:40 ]
+	s_add_i32 s10, s10, -1
+	.loc	1 22 26                         ; triton_unified_attention.py:22:26 @[ triton_unified_attention.py:600:40 ]
+	v_rcp_iflag_f32_e32 v1, v1
+	s_xor_b32 s11, s10, s11
+	s_abs_i32 s10, s10
+	s_ashr_i32 s11, s11, 31
+	v_mul_f32_e32 v1, 0x4f7ffffe, v1
+	v_cvt_u32_f32_e32 v1, v1
+	s_nop 0
+	v_readfirstlane_b32 s18, v1
+	s_mul_i32 s13, s13, s18
+	s_mul_hi_u32 s13, s18, s13
+	s_add_i32 s18, s18, s13
+	s_mul_hi_u32 s13, s10, s18
+	s_mul_i32 s18, s13, s17
+	s_sub_i32 s10, s10, s18
+	s_add_i32 s19, s13, 1
+	s_sub_i32 s18, s10, s17
+	s_cmp_ge_u32 s10, s17
+	s_cselect_b32 s13, s19, s13
+	s_cselect_b32 s10, s18, s10
+	s_add_i32 s18, s13, 1
+	s_cmp_ge_u32 s10, s17
+	s_cselect_b32 s10, s18, s13
+	s_xor_b32 s10, s10, s11
+.Ltmp5:
+	.loc	1 607 38 is_stmt 1              ; triton_unified_attention.py:607:38
+	s_ashr_i32 s17, s16, 31
+	.loc	1 609 36                        ; triton_unified_attention.py:609:36
+	s_lshl_b32 s18, s12, 4
+.Ltmp6:
+	.loc	1 22 26                         ; triton_unified_attention.py:22:26 @[ triton_unified_attention.py:600:40 ]
+	s_sub_i32 s13, s10, s11
+.Ltmp7:
+	.loc	1 608 20                        ; triton_unified_attention.py:608:20
+	s_lshl_b64 s[10:11], s[16:17], 7
+	.loc	1 609 19                        ; triton_unified_attention.py:609:19
+	s_ashr_i32 s19, s18, 31
+	s_add_u32 s10, s10, s18
+	s_addc_u32 s11, s11, s19
+	.loc	1 611 38                        ; triton_unified_attention.py:611:38
+	s_lshl_b64 s[18:19], s[10:11], 2
+	s_add_u32 s20, s6, s18
+	s_addc_u32 s6, s7, s19
+	.loc	1 611 23 is_stmt 0              ; triton_unified_attention.py:611:23
+	v_lshlrev_b32_e32 v1, 2, v2
+	.loc	1 601 53 is_stmt 1              ; triton_unified_attention.py:601:53
+	v_cmp_gt_i32_e32 vcc, s13, v2
+	.loc	1 611 23                        ; triton_unified_attention.py:611:23
+	s_and_b32 s21, s6, 0xffff
+	.loc	1 601 53                        ; triton_unified_attention.py:601:53
+	v_cmp_gt_i32_e64 s[6:7], s13, v4
+	.loc	1 611 23                        ; triton_unified_attention.py:611:23
+	v_cndmask_b32_e32 v1, v5, v1, vcc
+	.loc	1 601 53                        ; triton_unified_attention.py:601:53
+	v_cmp_gt_i32_e64 s[10:11], s13, v3
+	.loc	1 611 23                        ; triton_unified_attention.py:611:23
+	v_cndmask_b32_e64 v6, v5, v6, s[6:7]
+	s_nop 0
+	v_cndmask_b32_e64 v3, v5, v7, s[10:11]
+	buffer_load_dword v11, v1, s[20:23], 0 offen
+	buffer_load_dword v12, v6, s[20:23], 0 offen
+	buffer_load_dword v14, v3, s[20:23], 0 offen
+	.loc	1 617 44                        ; triton_unified_attention.py:617:44
+	s_add_u32 s20, s8, s18
+	s_addc_u32 s8, s9, s19
+	.loc	1 617 26 is_stmt 0              ; triton_unified_attention.py:617:26
+	s_and_b32 s21, s8, 0xffff
+	buffer_load_dword v16, v3, s[20:23], 0 offen
+	.loc	1 627 26 is_stmt 1              ; triton_unified_attention.py:627:26
+	s_lshl_b32 s8, s12, 11
+	.loc	1 631 26                        ; triton_unified_attention.py:631:26
+	s_lshl_b64 s[18:19], s[16:17], 16
+	.loc	1 627 8                         ; triton_unified_attention.py:627:8
+	s_ashr_i32 s9, s8, 31
+	.loc	1 603 37                        ; triton_unified_attention.py:603:37
+	v_lshlrev_b32_e32 v1, 2, v0
+	.loc	1 631 26                        ; triton_unified_attention.py:631:26
+	s_add_u32 s13, s4, s18
+	.loc	1 603 37                        ; triton_unified_attention.py:603:37
+	v_and_b32_e32 v1, 0x7c, v1
+	.loc	1 631 26                        ; triton_unified_attention.py:631:26
+	s_addc_u32 s18, s5, s19
+	s_lshl_b64 s[4:5], s[8:9], 2
+	.loc	1 631 8 is_stmt 0               ; triton_unified_attention.py:631:8
+	v_lshlrev_b32_e32 v10, 2, v1
+	.loc	1 631 26                        ; triton_unified_attention.py:631:26
+	s_add_u32 s20, s13, s4
+	.loc	1 631 8                         ; triton_unified_attention.py:631:8
+	v_lshl_or_b32 v2, v2, 9, v10
+	.loc	1 631 26                        ; triton_unified_attention.py:631:26
+	s_addc_u32 s4, s18, s5
+	.loc	1 631 8                         ; triton_unified_attention.py:631:8
+	v_lshl_or_b32 v3, v4, 9, v10
+	v_cndmask_b32_e32 v13, v5, v2, vcc
+	s_and_b32 s21, s4, 0xffff
+	v_cndmask_b32_e64 v15, v5, v3, s[6:7]
+	buffer_load_dwordx4 v[2:5], v13, s[20:23], 0 offen
+	buffer_load_dwordx4 v[6:9], v15, s[20:23], 0 offen
+	.loc	1 611 23 is_stmt 1              ; triton_unified_attention.py:611:23
+	v_mov_b32_e32 v15, 0xff800000
+	s_mov_b32 s8, 0xc2fc0000
+	.loc	1 601 29                        ; triton_unified_attention.py:601:29
+	v_and_b32_e32 v13, 32, v0
+.Ltmp8:
+	.file	2 "/app/triton-amd/python/triton/language" "standard.py"
+	.loc	2 290 36                        ; standard.py:290:36 @[ triton_unified_attention.py:636:21 ]
+	v_cmp_eq_u32_e64 s[4:5], 0, v13
+	v_lshlrev_b32_e32 v13, 2, v10
+.Ltmp9:
+	.loc	1 611 23                        ; triton_unified_attention.py:611:23
+	s_waitcnt vmcnt(5)
+	v_cndmask_b32_e32 v11, v15, v11, vcc
+	s_waitcnt vmcnt(4)
+	v_cndmask_b32_e64 v12, v15, v12, s[6:7]
+	s_waitcnt vmcnt(3)
+	v_cndmask_b32_e64 v14, v15, v14, s[10:11]
+.Ltmp10:
+	.loc	2 188 40                        ; standard.py:188:40 @[ triton_unified_attention.py:614:25 ]
+	v_mov_b32_e32 v15, v14
+	.loc	2 167 27                        ; standard.py:167:27 @[ triton_unified_attention.py:614:25 ]
+	v_max_f32_e32 v20, v14, v14
+	.loc	2 188 40                        ; standard.py:188:40 @[ triton_unified_attention.py:614:25 ]
+	s_nop 0
+	v_mov_b32_dpp v15, v15 row_shr:8 row_mask:0xf bank_mask:0xc
+	s_nop 1
+	v_mov_b32_dpp v15, v14 row_shl:8 row_mask:0xf bank_mask:0x3
+	.loc	2 167 27                        ; standard.py:167:27 @[ triton_unified_attention.py:614:25 ]
+	v_max_f32_e32 v15, v15, v15
+	v_max_f32_e32 v15, v20, v15
+	.loc	2 188 40                        ; standard.py:188:40 @[ triton_unified_attention.py:614:25 ]
+	v_mov_b32_e32 v20, v15
+	s_nop 1
+	v_mov_b32_dpp v20, v20 row_shr:4 row_mask:0xf bank_mask:0xa
+	s_nop 1
+	v_mov_b32_dpp v20, v15 row_shl:4 row_mask:0xf bank_mask:0x5
+	.loc	2 167 27                        ; standard.py:167:27 @[ triton_unified_attention.py:614:25 ]
+	v_max_f32_e32 v20, v20, v20
+	v_max_f32_e32 v15, v15, v20
+	.loc	2 188 40                        ; standard.py:188:40 @[ triton_unified_attention.py:614:25 ]
+	v_mov_b32_e32 v20, v15
+	s_nop 1
+	v_mov_b32_dpp v20, v20 quad_perm:[2,3,0,1] row_mask:0xf bank_mask:0xf
+	.loc	2 167 27                        ; standard.py:167:27 @[ triton_unified_attention.py:614:25 ]
+	v_max_f32_e32 v20, v20, v20
+	v_max_f32_e32 v15, v15, v20
+	.loc	2 188 40                        ; standard.py:188:40 @[ triton_unified_attention.py:614:25 ]
+	v_mov_b32_e32 v20, v15
+	s_nop 1
+	v_mov_b32_dpp v20, v20 quad_perm:[1,0,3,2] row_mask:0xf bank_mask:0xf
+	.loc	2 167 27                        ; standard.py:167:27 @[ triton_unified_attention.py:614:25 ]
+	v_max_f32_e32 v20, v20, v20
+	v_max_f32_e32 v15, v15, v20
+.Ltmp11:
+	.loc	1 620 50                        ; triton_unified_attention.py:620:50
+	v_sub_f32_e32 v11, v11, v15
+	v_sub_f32_e32 v12, v12, v15
+	v_sub_f32_e32 v14, v14, v15
+	.loc	1 620 39 is_stmt 0              ; triton_unified_attention.py:620:39
+	v_mul_f32_e32 v15, 0x3fb8aa3b, v11
+	v_mul_f32_e32 v20, 0x3fb8aa3b, v12
+	v_mul_f32_e32 v21, 0x3fb8aa3b, v14
+	v_cmp_gt_f32_e32 vcc, s8, v15
+	v_cmp_gt_f32_e64 s[6:7], s8, v20
+	v_cmp_gt_f32_e64 s[8:9], s8, v21
+	v_cndmask_b32_e32 v15, 0, v17, vcc
+	v_cndmask_b32_e64 v20, 0, v17, s[6:7]
+	v_cndmask_b32_e64 v17, 0, v17, s[8:9]
+	v_fmac_f32_e32 v15, 0x3fb8aa3b, v11
+	v_fmac_f32_e32 v17, 0x3fb8aa3b, v14
+	v_fmac_f32_e32 v20, 0x3fb8aa3b, v12
+	v_exp_f32_e32 v14, v15
+	v_exp_f32_e32 v17, v17
+	v_exp_f32_e32 v15, v20
+	v_cndmask_b32_e32 v11, 0, v18, vcc
+	v_cndmask_b32_e64 v12, 0, v18, s[6:7]
+	v_cndmask_b32_e64 v18, 0, v18, s[8:9]
+	v_ldexp_f32 v14, v14, v11
+	v_ldexp_f32 v11, v17, v18
+	v_ldexp_f32 v15, v15, v12
+	.loc	1 620 32                        ; triton_unified_attention.py:620:32
+	s_waitcnt vmcnt(2)
+	v_mul_f32_e32 v12, v16, v11
+.Ltmp12:
+	.loc	2 290 36 is_stmt 1              ; standard.py:290:36 @[ triton_unified_attention.py:621:28 ]
+	v_mov_b32_e32 v17, v12
+	s_nop 1
+	v_mov_b32_dpp v17, v17 row_shr:8 row_mask:0xf bank_mask:0xc
+	s_nop 1
+	v_mov_b32_dpp v17, v12 row_shl:8 row_mask:0xf bank_mask:0x3
+	.loc	2 260 15                        ; standard.py:260:15 @[ triton_unified_attention.py:621:28 ]
+	v_fmac_f32_e32 v17, v16, v11
+	.loc	2 290 36                        ; standard.py:290:36 @[ triton_unified_attention.py:621:28 ]
+	v_mov_b32_e32 v11, v17
+	v_lshlrev_b32_e32 v16, 2, v19
+	s_nop 0
+	v_mov_b32_dpp v11, v11 row_shr:4 row_mask:0xf bank_mask:0xa
+	s_nop 1
+	v_mov_b32_dpp v11, v17 row_shl:4 row_mask:0xf bank_mask:0x5
+	.loc	2 260 15                        ; standard.py:260:15 @[ triton_unified_attention.py:621:28 ]
+	v_add_f32_e32 v11, v17, v11
+	.loc	2 290 36                        ; standard.py:290:36 @[ triton_unified_attention.py:621:28 ]
+	v_mov_b32_e32 v12, v11
+	s_nop 1
+	v_mov_b32_dpp v12, v12 quad_perm:[2,3,0,1] row_mask:0xf bank_mask:0xf
+	.loc	2 260 15                        ; standard.py:260:15 @[ triton_unified_attention.py:621:28 ]
+	v_add_f32_e32 v11, v11, v12
+	.loc	2 290 36                        ; standard.py:290:36 @[ triton_unified_attention.py:621:28 ]
+	v_mov_b32_e32 v12, v11
+	s_nop 1
+	v_mov_b32_dpp v12, v12 quad_perm:[1,0,3,2] row_mask:0xf bank_mask:0xf
+.Ltmp13:
+	.loc	2 290 36 is_stmt 0              ; standard.py:290:36 @[ triton_unified_attention.py:636:21 ]
+	s_and_saveexec_b64 s[6:7], s[4:5]
+	s_cbranch_execnz .LBB0_14
+; %bb.1:
+	.loc	2 0 36                          ; standard.py:0:36
+	s_or_b64 exec, exec, s[6:7]
+	.loc	2 290 36                        ; standard.py:290:36 @[ triton_unified_attention.py:636:21 ]
+	s_and_saveexec_b64 s[6:7], s[4:5]
+	s_cbranch_execnz .LBB0_15
+.LBB0_2:
+	.loc	2 0 36                          ; standard.py:0:36
+	s_or_b64 exec, exec, s[6:7]
+	.loc	2 290 36                        ; standard.py:290:36 @[ triton_unified_attention.py:636:21 ]
+	s_and_saveexec_b64 s[6:7], s[4:5]
+	s_cbranch_execnz .LBB0_16
+.LBB0_3:
+	.loc	2 0 36                          ; standard.py:0:36
+	s_or_b64 exec, exec, s[6:7]
+	.loc	2 290 36                        ; standard.py:290:36 @[ triton_unified_attention.py:636:21 ]
+	s_and_saveexec_b64 s[6:7], s[4:5]
+	s_cbranch_execz .LBB0_5
+.Ltmp14:
+.LBB0_4:
+	.loc	1 0 0                           ; triton_unified_attention.py:0
+	s_waitcnt vmcnt(0)
+	v_mul_f32_e32 v2, v15, v9
+.Ltmp15:
+	v_fmac_f32_e32 v2, v14, v5
+	v_mov_b32_e32 v3, v2
+	s_nop 1
+	v_permlane32_swap_b32_e32 v2, v3
+	.loc	2 260 15 is_stmt 1              ; standard.py:260:15 @[ triton_unified_attention.py:636:21 ]
+	v_add_f32_e32 v2, v2, v3
+	v_add3_u32 v3, 0, v13, v16
+	.loc	2 290 36                        ; standard.py:290:36 @[ triton_unified_attention.py:636:21 ]
+	ds_write_b32 v3, v2 offset:48
+.LBB0_5:
+	.loc	2 0 36 is_stmt 0                ; standard.py:0:36
+	s_or_b64 exec, exec, s[6:7]
+	s_movk_i32 s4, 0x200
+	.loc	2 290 36                        ; standard.py:290:36 @[ triton_unified_attention.py:636:21 ]
+	v_cmp_gt_u32_e32 vcc, s4, v0
+	s_waitcnt vmcnt(1)
+	v_lshl_add_u32 v2, v0, 2, 0
+	v_mov_b32_e32 v3, 0
+	s_waitcnt lgkmcnt(0)
+	s_barrier
+	s_and_saveexec_b64 s[4:5], vcc
+; %bb.6:
+	ds_read_b32 v3, v2
+; %bb.7:
+	.loc	2 0 36                          ; standard.py:0:36
+	s_or_b64 exec, exec, s[4:5]
+	.loc	2 290 36                        ; standard.py:290:36 @[ triton_unified_attention.py:636:21 ]
+	s_waitcnt lgkmcnt(0)
+	v_mov_b32_e32 v4, v3
+	v_and_b32_e32 v5, 3, v0
+	v_cmp_eq_u32_e64 s[4:5], 0, v5
+	v_mov_b32_dpp v4, v4 quad_perm:[2,3,0,1] row_mask:0xf bank_mask:0xf
+	.loc	2 260 15 is_stmt 1              ; standard.py:260:15 @[ triton_unified_attention.py:636:21 ]
+	v_add_f32_e32 v3, v3, v4
+	.loc	2 290 36                        ; standard.py:290:36 @[ triton_unified_attention.py:636:21 ]
+	v_mov_b32_e32 v4, v3
+	s_nop 1
+	v_mov_b32_dpp v4, v4 quad_perm:[1,0,3,2] row_mask:0xf bank_mask:0xf
+	s_and_saveexec_b64 s[6:7], s[4:5]
+; %bb.8:
+	.loc	2 0 36 is_stmt 0                ; standard.py:0:36
+	v_add_f32_e32 v3, v3, v4
+	.loc	2 290 36                        ; standard.py:290:36 @[ triton_unified_attention.py:636:21 ]
+	ds_write_b32 v2, v3
+; %bb.9:
+	.loc	2 0 36                          ; standard.py:0:36
+	s_or_b64 exec, exec, s[6:7]
+	s_load_dwordx2 s[0:1], s[0:1], 0x38
+	v_mov_b32_e32 v3, 0
+	.loc	2 290 36                        ; standard.py:290:36 @[ triton_unified_attention.py:636:21 ]
+	s_and_saveexec_b64 s[6:7], vcc
+; %bb.10:
+	ds_read_b32 v3, v2 offset:1024
+; %bb.11:
+	.loc	2 0 36                          ; standard.py:0:36
+	s_or_b64 exec, exec, s[6:7]
+	.loc	2 290 36                        ; standard.py:290:36 @[ triton_unified_attention.py:636:21 ]
+	s_waitcnt lgkmcnt(0)
+	v_mov_b32_e32 v4, v3
+	s_nop 1
+	v_mov_b32_dpp v4, v4 quad_perm:[2,3,0,1] row_mask:0xf bank_mask:0xf
+	.loc	2 260 15 is_stmt 1              ; standard.py:260:15 @[ triton_unified_attention.py:636:21 ]
+	v_add_f32_e32 v3, v3, v4
+	.loc	2 290 36                        ; standard.py:290:36 @[ triton_unified_attention.py:636:21 ]
+	v_mov_b32_e32 v4, v3
+	s_nop 1
+	v_mov_b32_dpp v4, v4 quad_perm:[1,0,3,2] row_mask:0xf bank_mask:0xf
+	s_and_saveexec_b64 s[6:7], s[4:5]
+; %bb.12:
+	.loc	2 0 36 is_stmt 0                ; standard.py:0:36
+	v_add_f32_e32 v3, v3, v4
+	.loc	2 290 36                        ; standard.py:290:36 @[ triton_unified_attention.py:636:21 ]
+	ds_write_b32 v2, v3 offset:1024
+; %bb.13:
+	.loc	2 0 36                          ; standard.py:0:36
+	s_or_b64 exec, exec, s[6:7]
+	.loc	2 290 36                        ; standard.py:290:36 @[ triton_unified_attention.py:636:21 ]
+	s_waitcnt vmcnt(0)
+	v_lshl_add_u32 v6, v10, 2, 0
+	s_waitcnt lgkmcnt(0)
+	s_barrier
+	ds_read2_b32 v[2:3], v6 offset1:4
+.Ltmp16:
+	.loc	2 260 15 is_stmt 1              ; standard.py:260:15 @[ triton_unified_attention.py:621:28 ]
+	v_add_f32_e32 v7, v11, v12
+.Ltmp17:
+	.loc	1 603 37                        ; triton_unified_attention.py:603:37
+	v_and_b32_e32 v8, 0x7f, v0
+	.loc	1 601 29                        ; triton_unified_attention.py:601:29
+	v_and_b32_e32 v9, 0x80, v0
+.Ltmp18:
+	.loc	2 290 36                        ; standard.py:290:36 @[ triton_unified_attention.py:636:21 ]
+	ds_read2_b32 v[4:5], v6 offset0:8 offset1:12
+.Ltmp19:
+	.loc	1 638 57                        ; triton_unified_attention.py:638:57
+	s_waitcnt lgkmcnt(1)
+	v_div_scale_f32 v0, s[4:5], v7, v7, v2
+	v_rcp_f32_e32 v0, v0
+	v_div_scale_f32 v10, vcc, v2, v7, v2
+	.loc	1 646 38                        ; triton_unified_attention.py:646:38
+	s_ashr_i32 s6, s12, 31
+	.loc	1 638 57                        ; triton_unified_attention.py:638:57
+	v_mul_f32_e32 v0, v10, v0
+	v_div_scale_f32 v10, s[4:5], v7, v7, v3
+	v_rcp_f32_e32 v10, v10
+	v_div_fmas_f32 v0, 0, 0, v0
+	v_div_fixup_f32 v0, v0, v7, v2
+	v_div_scale_f32 v2, vcc, v3, v7, v3
+	v_mul_f32_e32 v2, v2, v10
+	s_waitcnt lgkmcnt(0)
+	v_div_scale_f32 v10, s[4:5], v7, v7, v4
+	v_rcp_f32_e32 v10, v10
+	v_div_fmas_f32 v2, 0, 0, v2
+	v_div_fixup_f32 v2, v2, v7, v3
+	v_div_scale_f32 v3, vcc, v4, v7, v4
+	v_mul_f32_e32 v3, v3, v10
+	v_div_scale_f32 v10, s[4:5], v7, v7, v5
+	v_rcp_f32_e32 v10, v10
+	s_nop 0
+	v_div_fmas_f32 v3, 0, 0, v3
+	v_div_fixup_f32 v3, v3, v7, v4
+	v_div_scale_f32 v4, vcc, v5, v7, v5
+	v_mul_f32_e32 v4, v4, v10
+	.loc	1 645 39                        ; triton_unified_attention.py:645:39
+	s_mul_i32 s4, s14, s17
+	s_mul_hi_u32 s5, s14, s16
+	.loc	1 638 57                        ; triton_unified_attention.py:638:57
+	s_nop 0
+	v_div_fmas_f32 v4, 0, 0, v4
+	v_div_fixup_f32 v4, v4, v7, v5
+	.loc	1 638 37 is_stmt 0              ; triton_unified_attention.py:638:37
+	v_cmp_eq_f32_e32 vcc, 0, v7
+	.loc	1 645 39 is_stmt 1              ; triton_unified_attention.py:645:39
+	s_add_i32 s4, s5, s4
+	s_mul_i32 s5, s15, s16
+	.loc	1 638 47                        ; triton_unified_attention.py:638:47
+	v_cndmask_b32_e64 v0, v0, 0, vcc
+	v_cndmask_b32_e64 v2, v2, 0, vcc
+	v_cndmask_b32_e64 v3, v3, 0, vcc
+	v_cndmask_b32_e64 v4, v4, 0, vcc
+	.loc	1 646 38                        ; triton_unified_attention.py:646:38
+	s_mul_hi_u32 s7, s0, s12
+	s_mul_i32 s6, s0, s6
+	.loc	1 648 41                        ; triton_unified_attention.py:648:41
+	v_mad_i32_i24 v5, v1, -14, v6
+	v_cvt_pk_f16_f32 v1, v3, v4
+	v_cvt_pk_f16_f32 v0, v0, v2
+	.loc	1 645 39                        ; triton_unified_attention.py:645:39
+	s_add_i32 s5, s4, s5
+	s_mul_i32 s4, s14, s16
+	.loc	1 646 38                        ; triton_unified_attention.py:646:38
+	s_add_i32 s6, s7, s6
+	s_mul_i32 s1, s1, s12
+	.loc	1 648 41                        ; triton_unified_attention.py:648:41
+	s_barrier
+	ds_write_b64 v5, v[0:1]
+	v_lshlrev_b32_e32 v0, 1, v8
+	.loc	1 646 38                        ; triton_unified_attention.py:646:38
+	s_add_i32 s1, s6, s1
+	.loc	1 648 26                        ; triton_unified_attention.py:648:26
+	s_lshl_b64 s[4:5], s[4:5], 1
+	.loc	1 648 41 is_stmt 0              ; triton_unified_attention.py:648:41
+	v_add_u32_e32 v1, 0, v0
+	.loc	1 646 38 is_stmt 1              ; triton_unified_attention.py:646:38
+	s_mul_i32 s0, s0, s12
+	.loc	1 648 26                        ; triton_unified_attention.py:648:26
+	s_add_u32 s2, s2, s4
+	.loc	1 648 41 is_stmt 0              ; triton_unified_attention.py:648:41
+	s_waitcnt lgkmcnt(0)
+	s_barrier
+	ds_read_u16 v1, v1
+	.loc	1 648 26                        ; triton_unified_attention.py:648:26
+	s_addc_u32 s3, s3, s5
+	s_lshl_b64 s[0:1], s[0:1], 1
+	s_add_u32 s0, s2, s0
+	s_addc_u32 s1, s3, s1
+	.loc	1 648 41                        ; triton_unified_attention.py:648:41
+	v_bfrev_b32_e32 v2, 1
+	.loc	1 601 29 is_stmt 1              ; triton_unified_attention.py:601:29
+	v_cmp_eq_u32_e32 vcc, 0, v9
+	.loc	1 648 41                        ; triton_unified_attention.py:648:41
+	s_and_b32 s1, s1, 0xffff
+	s_mov_b32 s3, 0x27000
+	s_mov_b32 s2, 0x7ffffffe
+	v_cndmask_b32_e32 v0, v2, v0, vcc
+	s_waitcnt lgkmcnt(0)
+	buffer_store_short v1, v0, s[0:3], 0 offen
+	.loc	1 648 4 is_stmt 0               ; triton_unified_attention.py:648:4
+	s_endpgm
+.LBB0_14:
+	.loc	1 0 4                           ; triton_unified_attention.py:0:4
+	s_waitcnt vmcnt(0)
+	v_mul_f32_e32 v6, v15, v6
+	v_fmac_f32_e32 v6, v14, v2
+	v_mov_b32_e32 v2, v6
+	s_nop 1
+	v_permlane32_swap_b32_e32 v6, v2
+	v_add_f32_e32 v2, v6, v2
+	v_add3_u32 v6, 0, v13, v16
+.Ltmp20:
+	.loc	2 290 36 is_stmt 1              ; standard.py:290:36 @[ triton_unified_attention.py:636:21 ]
+	ds_write_b32 v6, v2
+	s_or_b64 exec, exec, s[6:7]
+	s_and_saveexec_b64 s[6:7], s[4:5]
+	s_cbranch_execz .LBB0_2
+.Ltmp21:
+.LBB0_15:
+	.loc	1 0 0 is_stmt 0                 ; triton_unified_attention.py:0
+	s_waitcnt vmcnt(0)
+	v_mul_f32_e32 v2, v15, v7
+.Ltmp22:
+	v_fmac_f32_e32 v2, v14, v3
+	v_mov_b32_e32 v3, v2
+	s_nop 1
+	v_permlane32_swap_b32_e32 v2, v3
+	.loc	2 260 15 is_stmt 1              ; standard.py:260:15 @[ triton_unified_attention.py:636:21 ]
+	v_add_f32_e32 v2, v2, v3
+	v_add3_u32 v3, 0, v13, v16
+	.loc	2 290 36                        ; standard.py:290:36 @[ triton_unified_attention.py:636:21 ]
+	ds_write_b32 v3, v2 offset:16
+	s_or_b64 exec, exec, s[6:7]
+	s_and_saveexec_b64 s[6:7], s[4:5]
+	s_cbranch_execz .LBB0_3
+.Ltmp23:
+.LBB0_16:
+	.loc	1 0 0 is_stmt 0                 ; triton_unified_attention.py:0
+	s_waitcnt vmcnt(0)
+	v_mul_f32_e32 v2, v15, v8
+.Ltmp24:
+	v_fmac_f32_e32 v2, v14, v4
+	v_mov_b32_e32 v3, v2
+	s_nop 1
+	v_permlane32_swap_b32_e32 v2, v3
+	.loc	2 260 15 is_stmt 1              ; standard.py:260:15 @[ triton_unified_attention.py:636:21 ]
+	v_add_f32_e32 v2, v2, v3
+	v_add3_u32 v3, 0, v13, v16
+	.loc	2 290 36                        ; standard.py:290:36 @[ triton_unified_attention.py:636:21 ]
+	ds_write_b32 v3, v2 offset:32
+	s_or_b64 exec, exec, s[6:7]
+	s_and_saveexec_b64 s[6:7], s[4:5]
+	s_cbranch_execnz .LBB0_4
+	s_branch .LBB0_5
+.Ltmp25:
+	.section	.rodata,"a",@progbits
+	.p2align	6, 0x0
+	.amdhsa_kernel reduce_segments
+		.amdhsa_group_segment_fixed_size 0
+		.amdhsa_private_segment_fixed_size 0
+		.amdhsa_kernarg_size 88
+		.amdhsa_user_sgpr_count 16
+		.amdhsa_user_sgpr_dispatch_ptr 0
+		.amdhsa_user_sgpr_queue_ptr 0
+		.amdhsa_user_sgpr_kernarg_segment_ptr 1
+		.amdhsa_user_sgpr_dispatch_id 0
+		.amdhsa_user_sgpr_kernarg_preload_length 14
+		.amdhsa_user_sgpr_kernarg_preload_offset 0
+		.amdhsa_user_sgpr_private_segment_size 0
+		.amdhsa_uses_dynamic_stack 0
+		.amdhsa_enable_private_segment 0
+		.amdhsa_system_sgpr_workgroup_id_x 1
+		.amdhsa_system_sgpr_workgroup_id_y 1
+		.amdhsa_system_sgpr_workgroup_id_z 0
+		.amdhsa_system_sgpr_workgroup_info 0
+		.amdhsa_system_vgpr_workitem_id 0
+		.amdhsa_next_free_vgpr 22
+		.amdhsa_next_free_sgpr 24
+		.amdhsa_accum_offset 24
+		.amdhsa_reserve_vcc 1
+		.amdhsa_reserve_xnack_mask 1
+		.amdhsa_float_round_mode_32 0
+		.amdhsa_float_round_mode_16_64 0
+		.amdhsa_float_denorm_mode_32 3
+		.amdhsa_float_denorm_mode_16_64 3
+		.amdhsa_dx10_clamp 1
+		.amdhsa_ieee_mode 1
+		.amdhsa_fp16_overflow 0
+		.amdhsa_tg_split 0
+		.amdhsa_exception_fp_ieee_invalid_op 0
+		.amdhsa_exception_fp_denorm_src 0
+		.amdhsa_exception_fp_ieee_div_zero 0
+		.amdhsa_exception_fp_ieee_overflow 0
+		.amdhsa_exception_fp_ieee_underflow 0
+		.amdhsa_exception_fp_ieee_inexact 0
+		.amdhsa_exception_int_div_zero 0
+	.end_amdhsa_kernel
+	.text
+.Lfunc_end0:
+	.size	reduce_segments, .Lfunc_end0-reduce_segments
+	.cfi_endproc
+                                        ; -- End function
+	.set reduce_segments.num_vgpr, 22
+	.set reduce_segments.num_agpr, 0
+	.set reduce_segments.numbered_sgpr, 24
+	.set reduce_segments.private_seg_size, 0
+	.set reduce_segments.uses_vcc, 1
+	.set reduce_segments.uses_flat_scratch, 0
+	.set reduce_segments.has_dyn_sized_stack, 0
+	.set reduce_segments.has_recursion, 0
+	.set reduce_segments.has_indirect_call, 0
+	.section	.AMDGPU.csdata,"",@progbits
+; Kernel info:
+; codeLenInByte = 2160
+; TotalNumSgprs: 30
+; NumVgprs: 22
+; NumAgprs: 0
+; TotalNumVgprs: 22
+; ScratchSize: 0
+; MemoryBound: 0
+; FloatMode: 240
+; IeeeMode: 1
+; LDSByteSize: 0 bytes/workgroup (compile time only)
+; SGPRBlocks: 3
+; VGPRBlocks: 2
+; NumSGPRsForWavesPerEU: 30
+; NumVGPRsForWavesPerEU: 22
+; AccumOffset: 24
+; Occupancy: 8
+; WaveLimiterHint : 0
+; COMPUTE_PGM_RSRC2:SCRATCH_EN: 0
+; COMPUTE_PGM_RSRC2:USER_SGPR: 16
+; COMPUTE_PGM_RSRC2:TRAP_HANDLER: 0
+; COMPUTE_PGM_RSRC2:TGID_X_EN: 1
+; COMPUTE_PGM_RSRC2:TGID_Y_EN: 1
+; COMPUTE_PGM_RSRC2:TGID_Z_EN: 0
+; COMPUTE_PGM_RSRC2:TIDIG_COMP_CNT: 0
+; COMPUTE_PGM_RSRC3_GFX90A:ACCUM_OFFSET: 5
+; COMPUTE_PGM_RSRC3_GFX90A:TG_SPLIT: 0
+	.text
+	.p2alignl 6, 3212836864
+	.fill 256, 4, 3212836864
+	.section	.AMDGPU.gpr_maximums,"",@progbits
+	.set amdgpu.max_num_vgpr, 0
+	.set amdgpu.max_num_agpr, 0
+	.set amdgpu.max_num_sgpr, 0
+	.text
+	.section	.debug_abbrev,"",@progbits
+	.byte	1                               ; Abbreviation Code
+	.byte	17                              ; DW_TAG_compile_unit
+	.byte	1                               ; DW_CHILDREN_yes
+	.byte	37                              ; DW_AT_producer
+	.byte	14                              ; DW_FORM_strp
+	.byte	19                              ; DW_AT_language
+	.byte	5                               ; DW_FORM_data2
+	.byte	3                               ; DW_AT_name
+	.byte	14                              ; DW_FORM_strp
+	.byte	16                              ; DW_AT_stmt_list
+	.byte	23                              ; DW_FORM_sec_offset
+	.byte	27                              ; DW_AT_comp_dir
+	.byte	14                              ; DW_FORM_strp
+	.byte	17                              ; DW_AT_low_pc
+	.byte	1                               ; DW_FORM_addr
+	.byte	18                              ; DW_AT_high_pc
+	.byte	6                               ; DW_FORM_data4
+	.byte	0                               ; EOM(1)
+	.byte	0                               ; EOM(2)
+	.byte	2                               ; Abbreviation Code
+	.byte	46                              ; DW_TAG_subprogram
+	.byte	0                               ; DW_CHILDREN_no
+	.byte	3                               ; DW_AT_name
+	.byte	14                              ; DW_FORM_strp
+	.byte	32                              ; DW_AT_inline
+	.byte	11                              ; DW_FORM_data1
+	.byte	0                               ; EOM(1)
+	.byte	0                               ; EOM(2)
+	.byte	3                               ; Abbreviation Code
+	.byte	46                              ; DW_TAG_subprogram
+	.byte	1                               ; DW_CHILDREN_yes
+	.byte	17                              ; DW_AT_low_pc
+	.byte	1                               ; DW_FORM_addr
+	.byte	18                              ; DW_AT_high_pc
+	.byte	6                               ; DW_FORM_data4
+	.byte	49                              ; DW_AT_abstract_origin
+	.byte	19                              ; DW_FORM_ref4
+	.byte	0                               ; EOM(1)
+	.byte	0                               ; EOM(2)
+	.byte	4                               ; Abbreviation Code
+	.byte	29                              ; DW_TAG_inlined_subroutine
+	.byte	0                               ; DW_CHILDREN_no
+	.byte	49                              ; DW_AT_abstract_origin
+	.byte	19                              ; DW_FORM_ref4
+	.byte	17                              ; DW_AT_low_pc
+	.byte	1                               ; DW_FORM_addr
+	.byte	18                              ; DW_AT_high_pc
+	.byte	6                               ; DW_FORM_data4
+	.byte	88                              ; DW_AT_call_file
+	.byte	11                              ; DW_FORM_data1
+	.byte	89                              ; DW_AT_call_line
+	.byte	5                               ; DW_FORM_data2
+	.byte	87                              ; DW_AT_call_column
+	.byte	11                              ; DW_FORM_data1
+	.byte	0                               ; EOM(1)
+	.byte	0                               ; EOM(2)
+	.byte	5                               ; Abbreviation Code
+	.byte	29                              ; DW_TAG_inlined_subroutine
+	.byte	0                               ; DW_CHILDREN_no
+	.byte	49                              ; DW_AT_abstract_origin
+	.byte	19                              ; DW_FORM_ref4
+	.byte	85                              ; DW_AT_ranges
+	.byte	23                              ; DW_FORM_sec_offset
+	.byte	88                              ; DW_AT_call_file
+	.byte	11                              ; DW_FORM_data1
+	.byte	89                              ; DW_AT_call_line
+	.byte	5                               ; DW_FORM_data2
+	.byte	87                              ; DW_AT_call_column
+	.byte	11                              ; DW_FORM_data1
+	.byte	0                               ; EOM(1)
+	.byte	0                               ; EOM(2)
+	.byte	0                               ; EOM(3)
+	.section	.debug_info,"",@progbits
+.Lcu_begin0:
+	.long	.Ldebug_info_end0-.Ldebug_info_start0 ; Length of Unit
+.Ldebug_info_start0:
+	.short	4                               ; DWARF version number
+	.long	.debug_abbrev                   ; Offset Into Abbrev. Section
+	.byte	8                               ; Address Size (in bytes)
+	.byte	1                               ; Abbrev [1] 0xb:0x89 DW_TAG_compile_unit
+	.long	.Linfo_string0                  ; DW_AT_producer
+	.short	2                               ; DW_AT_language
+	.long	.Linfo_string1                  ; DW_AT_name
+	.long	.Lline_table_start0             ; DW_AT_stmt_list
+	.long	.Linfo_string2                  ; DW_AT_comp_dir
+	.quad	.Lfunc_begin0                   ; DW_AT_low_pc
+	.long	.Lfunc_end0-.Lfunc_begin0       ; DW_AT_high_pc
+	.byte	2                               ; Abbrev [2] 0x2a:0x6 DW_TAG_subprogram
+	.long	.Linfo_string3                  ; DW_AT_name
+	.byte	1                               ; DW_AT_inline
+	.byte	3                               ; Abbrev [3] 0x30:0x63 DW_TAG_subprogram
+	.quad	.Lfunc_begin0                   ; DW_AT_low_pc
+	.long	.Lfunc_end0-.Lfunc_begin0       ; DW_AT_high_pc
+	.long	42                              ; DW_AT_abstract_origin
+	.byte	4                               ; Abbrev [4] 0x41:0x15 DW_TAG_inlined_subroutine
+	.long	42                              ; DW_AT_abstract_origin
+	.quad	.Ltmp2                          ; DW_AT_low_pc
+	.long	.Ltmp3-.Ltmp2                   ; DW_AT_high_pc
+	.byte	1                               ; DW_AT_call_file
+	.short	597                             ; DW_AT_call_line
+	.byte	42                              ; DW_AT_call_column
+	.byte	5                               ; Abbrev [5] 0x56:0xd DW_TAG_inlined_subroutine
+	.long	42                              ; DW_AT_abstract_origin
+	.long	.Ldebug_ranges0                 ; DW_AT_ranges
+	.byte	1                               ; DW_AT_call_file
+	.short	600                             ; DW_AT_call_line
+	.byte	40                              ; DW_AT_call_column
+	.byte	5                               ; Abbrev [5] 0x63:0xd DW_TAG_inlined_subroutine
+	.long	42                              ; DW_AT_abstract_origin
+	.long	.Ldebug_ranges1                 ; DW_AT_ranges
+	.byte	1                               ; DW_AT_call_file
+	.short	636                             ; DW_AT_call_line
+	.byte	21                              ; DW_AT_call_column
+	.byte	4                               ; Abbrev [4] 0x70:0x15 DW_TAG_inlined_subroutine
+	.long	42                              ; DW_AT_abstract_origin
+	.quad	.Ltmp10                         ; DW_AT_low_pc
+	.long	.Ltmp11-.Ltmp10                 ; DW_AT_high_pc
+	.byte	1                               ; DW_AT_call_file
+	.short	614                             ; DW_AT_call_line
+	.byte	25                              ; DW_AT_call_column
+	.byte	5                               ; Abbrev [5] 0x85:0xd DW_TAG_inlined_subroutine
+	.long	42                              ; DW_AT_abstract_origin
+	.long	.Ldebug_ranges2                 ; DW_AT_ranges
+	.byte	1                               ; DW_AT_call_file
+	.short	621                             ; DW_AT_call_line
+	.byte	28                              ; DW_AT_call_column
+	.byte	0                               ; End Of Children Mark
+	.byte	0                               ; End Of Children Mark
+.Ldebug_info_end0:
+	.section	.debug_ranges,"",@progbits
+.Ldebug_ranges0:
+	.quad	.Ltmp4-.Lfunc_begin0
+	.quad	.Ltmp5-.Lfunc_begin0
+	.quad	.Ltmp6-.Lfunc_begin0
+	.quad	.Ltmp7-.Lfunc_begin0
+	.quad	0
+	.quad	0
+.Ldebug_ranges1:
+	.quad	.Ltmp8-.Lfunc_begin0
+	.quad	.Ltmp9-.Lfunc_begin0
+	.quad	.Ltmp13-.Lfunc_begin0
+	.quad	.Ltmp14-.Lfunc_begin0
+	.quad	.Ltmp15-.Lfunc_begin0
+	.quad	.Ltmp16-.Lfunc_begin0
+	.quad	.Ltmp18-.Lfunc_begin0
+	.quad	.Ltmp19-.Lfunc_begin0
+	.quad	.Ltmp20-.Lfunc_begin0
+	.quad	.Ltmp21-.Lfunc_begin0
+	.quad	.Ltmp22-.Lfunc_begin0
+	.quad	.Ltmp23-.Lfunc_begin0
+	.quad	.Ltmp24-.Lfunc_begin0
+	.quad	.Ltmp25-.Lfunc_begin0
+	.quad	0
+	.quad	0
+.Ldebug_ranges2:
+	.quad	.Ltmp12-.Lfunc_begin0
+	.quad	.Ltmp13-.Lfunc_begin0
+	.quad	.Ltmp16-.Lfunc_begin0
+	.quad	.Ltmp17-.Lfunc_begin0
+	.quad	0
+	.quad	0
+	.section	.debug_str,"MS",@progbits,1
+.Linfo_string0:
+	.asciz	"triton"                        ; string offset=0
+.Linfo_string1:
+	.asciz	"triton_unified_attention.py"   ; string offset=7
+.Linfo_string2:
+	.asciz	"/home/xuebwang/github/forked_vllm/vllm/vllm/attention/ops" ; string offset=35
+.Linfo_string3:
+	.asciz	"reduce_segments"               ; string offset=93
+	.section	".note.GNU-stack","",@progbits
+	.amdgpu_metadata
+---
+amdhsa.kernels:
+  - .agpr_count:     0
+    .args:
+      - .address_space:  global
+        .offset:         0
+        .size:           8
+        .value_kind:     global_buffer
+      - .address_space:  global
+        .offset:         8
+        .size:           8
+        .value_kind:     global_buffer
+      - .address_space:  global
+        .offset:         16
+        .size:           8
+        .value_kind:     global_buffer
+      - .address_space:  global
+        .offset:         24
+        .size:           8
+        .value_kind:     global_buffer
+      - .address_space:  global
+        .offset:         32
+        .size:           8
+        .value_kind:     global_buffer
+      - .offset:         40
+        .size:           4
+        .value_kind:     by_value
+      - .offset:         48
+        .size:           8
+        .value_kind:     by_value
+      - .offset:         56
+        .size:           8
+        .value_kind:     by_value
+      - .offset:         64
+        .size:           8
+        .value_kind:     by_value
+      - .address_space:  global
+        .offset:         72
+        .size:           8
+        .value_kind:     global_buffer
+      - .address_space:  global
+        .offset:         80
+        .size:           8
+        .value_kind:     global_buffer
+    .group_segment_fixed_size: 0
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 88
+    .max_flat_workgroup_size: 256
+    .name:           reduce_segments
+    .private_segment_fixed_size: 0
+    .sgpr_count:     30
+    .sgpr_spill_count: 0
+    .symbol:         reduce_segments.kd
+    .uses_dynamic_stack: false
+    .vgpr_count:     22
+    .vgpr_spill_count: 0
+    .wavefront_size: 64
+amdhsa.target:   amdgcn-amd-amdhsa--gfx950
+amdhsa.version:
+  - 1
+  - 2
+...
+
+	.end_amdgpu_metadata
+	.section	.debug_line,"",@progbits
+.Lline_table_start0:

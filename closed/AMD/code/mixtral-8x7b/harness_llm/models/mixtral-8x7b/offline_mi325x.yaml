@@ -1,0 +1,50 @@
+# benchmark details
+benchmark_name: mixtral-8x7b
+scenario: offline
+test_mode: performance
+
+vllm_env_config:
+  VLLM_LOGGING_LEVEL: "ERROR"
+  VLLM_USE_V1: 1
+
+# configuration related to the LLM model.
+# num_scheduler_steps: 13
+vllm_engine_config:
+  model: /home/xuebwang/models/amd/Mixtral-8x7B-Instruct-v0.1-WMXFP4FP8-AMXFP4FP8-AMP-KVFP8
+  tensor_parallel_size: 4
+  block_size: 32
+  kv_cache_dtype: fp8
+  quantization: quark
+  max_model_len: 16384
+  swap_space: 0
+  gpu_memory_utilization: 0.9
+  max_seq_len_to_capture: 3072
+  enforce_eager: True
+  disable_custom_all_reduce: True
+  max_num_batched_tokens: 51200
+  max_num_seqs: 4736
+  enable_chunked_prefill: True
+  enable_prefix_caching: False
+
+# configuration related to the sampling params
+vllm_sampling_config:
+  n: 1
+  max_tokens: 1024
+  min_tokens: 2
+  temperature: 0
+  repetition_penalty: 1
+  frequency_penalty: 0
+  detokenize: False
+  ignore_eos: False
+
+# configuration related to the harness tests.
+harness_config:
+  dataset_path: /home/xuebwang/dataset/mlperf/mlperf_mixtral8x7b_dataset_15k.pkl
+  mlperf_conf_path: mlperf.conf
+  user_conf_path: user_mi355x.conf
+  target_qps: -1 # 100
+  total_sample_count: 15000
+  output_log_dir: /home/xuebwang/github/mlcommons/inference_results_v5.1/closed/AMD/code/mixtral-8x7b/results/mixtral-8x7b/Offline/accuracy
+  enable_log_trace: False
+  enable_warmup: True
+  device_count: 4
